@@ -174,13 +174,15 @@
   }
   .bgm-balloon svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.42))}
   .bgm-hint{
-    display:inline-flex;align-items:center;
+    display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
     font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.25;
     color:#eaf4ff;background:rgba(255,255,255,.12);
     border:1px solid rgba(255,255,255,.26);border-radius:999px;
     padding:5px 11px;white-space:nowrap;
     transition:background .2s ease,border-color .2s ease,color .2s ease;
   }
+  .bgm-hint-sub{display:none;font-size:11px;font-weight:700;line-height:1.2;opacity:.9}
+  .bgm-btn.is-playing .bgm-hint-sub,.bgm-btn.is-loading .bgm-hint-sub{display:block}
   .bgm-btn:hover .bgm-hint{background:rgba(255,255,255,.2)}
   .bgm-btn:hover .bgm-balloon{animation-duration:2.6s}
   .bgm-btn.is-playing .bgm-hint{background:#ffa02e;border-color:#ffa02e;color:#2a1600}
@@ -694,6 +696,7 @@
     .bgm-btn{gap:7px}
     .bgm-balloon{width:32px;height:42px}
     .bgm-hint{font-size:10px;padding:4px 8px}
+    .bgm-hint-sub{font-size:9px}
     .bgm-notes i{font-size:9px}
     .hero-lead{font-size:15px}
     .hero-actions .btn{flex:1;min-width:150px;padding:14px 16px;font-size:14.5px;white-space:nowrap}
@@ -814,8 +817,8 @@
   </div>
 </header>
 
-<!-- 상단 풍선 배경음악 「마음의 평화」 (누를 때만 내려받음) -->
-<audio id="heroBgm" src="assets/peace_of_mind.mp3" preload="none" loop playsinline></audio>
+<!-- 상단 풍선 배경음악 3곡 이어듣기 : 1) 마음의 평화 → 2) 오늘 하루가 참 좋아 → 3) 오늘 밤 리듬 타 (곡마다 누를 때만 내려받음) -->
+<audio id="heroBgm" src="assets/peace_of_mind.mp3" preload="none" playsinline></audio>
 
 <main id="main">
 
@@ -824,7 +827,7 @@
     <div class="wrap hero-inner">
       <div>
         <p class="hero-eyebrow"><i aria-hidden="true"></i>서울 · 경기 · 인천 전 지역 24시간 출장</p>
-        <h1 id="hero-title" aria-label="막힌 하수구, 끝까지 뚫어드립니다"><span class="hero-title-line"><span>막힌 하수구,</span><button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false" aria-label="「마음의 평화」 음악 재생" aria-controls="heroBgm"><span class="bgm-balloon" aria-hidden="true"><span class="bgm-notes"><i>♪</i><i>♫</i><i>♪</i></span><svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><defs><radialGradient id="bgmBalloonGrad" cx="32%" cy="26%" r="80%"><stop offset="0%" stop-color="#ffeaf3"/><stop offset="42%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#e1487f"/></radialGradient></defs><path d="M22 43.2c5.2 4.4-5.2 7.4 0 11.6" fill="none" stroke="#c6d8e8" stroke-width="1.8" stroke-linecap="round"/><path d="M22 2.2c10.2 0 16.6 7.6 16.6 17.1 0 9.9-7.4 17.2-16.6 17.2S5.4 29.2 5.4 19.3C5.4 9.8 11.8 2.2 22 2.2Z" fill="url(#bgmBalloonGrad)"/><path d="M19.4 36.2h5.2l-2.6 4.4Z" fill="#cf3f72"/><ellipse cx="15.6" cy="12.4" rx="4.2" ry="5.6" fill="#fff" opacity=".5" transform="rotate(-22 15.6 12.4)"/><g class="bgm-note-mark" fill="#fff" opacity=".9"><circle cx="18.6" cy="24.4" r="3.1"/><rect x="20.9" y="14.6" width="1.7" height="10" rx=".85"/><path d="M22.6 14.2c2.4.5 3.6 1.8 4.1 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></svg></span><span class="bgm-hint" id="bgmHint">눌러 주세요</span></button></span><br><em>끝까지 뚫어드립니다</em></h1>
+        <h1 id="hero-title" aria-label="막힌 하수구, 끝까지 뚫어드립니다"><span class="hero-title-line"><span>막힌 하수구,</span><button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false" aria-label="음악 재생 — 1번째 곡 「마음의 평화」" aria-controls="heroBgm"><span class="bgm-balloon" aria-hidden="true"><span class="bgm-notes"><i>♪</i><i>♫</i><i>♪</i></span><svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><defs><radialGradient id="bgmBalloonGrad" cx="32%" cy="26%" r="80%"><stop offset="0%" stop-color="#ffeaf3"/><stop offset="42%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#e1487f"/></radialGradient></defs><path d="M22 43.2c5.2 4.4-5.2 7.4 0 11.6" fill="none" stroke="#c6d8e8" stroke-width="1.8" stroke-linecap="round"/><path d="M22 2.2c10.2 0 16.6 7.6 16.6 17.1 0 9.9-7.4 17.2-16.6 17.2S5.4 29.2 5.4 19.3C5.4 9.8 11.8 2.2 22 2.2Z" fill="url(#bgmBalloonGrad)"/><path d="M19.4 36.2h5.2l-2.6 4.4Z" fill="#cf3f72"/><ellipse cx="15.6" cy="12.4" rx="4.2" ry="5.6" fill="#fff" opacity=".5" transform="rotate(-22 15.6 12.4)"/><g class="bgm-note-mark" fill="#fff" opacity=".9"><circle cx="18.6" cy="24.4" r="3.1"/><rect x="20.9" y="14.6" width="1.7" height="10" rx=".85"/><path d="M22.6 14.2c2.4.5 3.6 1.8 4.1 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></svg></span><span class="bgm-hint" id="bgmHint"><span class="bgm-hint-main" id="bgmHintMain">눌러 주세요</span><span class="bgm-hint-sub" id="bgmHintSub">1/3 · 마음의 평화</span></span></button></span><br><em>끝까지 뚫어드립니다</em></h1>
         <p class="hero-lead">
           한강설비는 싱크대·화장실·변기 막힘부터 아파트·상가 지하 횡주관과 오수관 고압세척,
           맨홀 정기청소까지 <strong>원인을 먼저 확인하고 시공</strong>합니다.
@@ -1818,38 +1821,61 @@
 })();
 </script>
 
-<!-- 상단 풍선 음악 버튼 : 누르면 재생 / 다시 누르면 일시정지 -->
+<!-- 상단 풍선 음악 버튼 : 3곡 이어듣기 (누르면 재생 / 다시 누르면 일시정지) -->
 <script>
 (function(){
   var btn = document.getElementById('bgmBtn');
   var audio = document.getElementById('heroBgm');
-  var hint = document.getElementById('bgmHint');
-  if(!btn || !audio || !hint) return;
+  var hintMain = document.getElementById('bgmHintMain');
+  var hintSub = document.getElementById('bgmHintSub');
+  if(!btn || !audio || !hintMain || !hintSub) return;
 
+  /* 재생 순서 : 1) 마음의 평화 → 2) 오늘 하루가 참 좋아 → 3) 오늘 밤 리듬 타 → 다시 1번 */
+  var TRACKS = [
+    { title:'마음의 평화', src:'assets/peace_of_mind.mp3' },
+    { title:'오늘 하루가 참 좋아', src:'assets/good_day.mp3' },
+    { title:'오늘 밤 리듬 타', src:'assets/tonight_rhythm.mp3' }
+  ];
   var IDLE = '눌러 주세요', PLAYING = '재생 중 · 정지', LOADING = '불러오는 중…';
+  var index = 0;        /* 지금 걸린 곡 번호 (0부터) */
+  var wantPlay = false; /* 사용자가 재생을 원하고 있는 상태인지 */
 
   function setState(state){
+    var no = (index + 1) + '/' + TRACKS.length;
     btn.classList.toggle('is-playing', state === 'playing');
     btn.classList.toggle('is-loading', state === 'loading');
     btn.setAttribute('aria-pressed', state === 'playing' ? 'true' : 'false');
-    btn.setAttribute('aria-label', state === 'playing'
-      ? '「마음의 평화」 음악 정지'
-      : '「마음의 평화」 음악 재생');
-    hint.textContent = state === 'playing' ? PLAYING : (state === 'loading' ? LOADING : IDLE);
+    btn.setAttribute('aria-label', (state === 'playing' ? '음악 정지 — ' : '음악 재생 — ')
+      + (index + 1) + '번째 곡 「' + TRACKS[index].title + '」');
+    hintMain.textContent = state === 'playing' ? PLAYING : (state === 'loading' ? LOADING : IDLE);
+    hintSub.textContent = no + ' · ' + TRACKS[index].title;
   }
 
   function track(name){
-    try { if(typeof gtag === 'function') gtag('event', name, { event_category:'bgm', event_label:'마음의 평화' }); } catch(e){}
+    try {
+      if(typeof gtag === 'function') gtag('event', name, {
+        event_category:'bgm',
+        event_label: TRACKS[index].title,
+        track_index: index + 1
+      });
+    } catch(e){}
+  }
+
+  function playCurrent(){
+    wantPlay = true;
+    if(audio.getAttribute('src') !== TRACKS[index].src) audio.setAttribute('src', TRACKS[index].src);
+    setState('loading');
+    var p = audio.play();
+    if(p && typeof p.catch === 'function'){
+      p.catch(function(){ wantPlay = false; setState('idle'); });
+    }
   }
 
   btn.addEventListener('click', function(){
     if(audio.paused){
-      var p = audio.play();
-      setState('loading');
-      if(p && typeof p.catch === 'function'){
-        p.catch(function(){ setState('idle'); });
-      }
+      playCurrent();
     } else {
+      wantPlay = false;
       audio.pause();
       setState('idle');
       track('bgm_pause');
@@ -1857,9 +1883,19 @@
   });
 
   audio.addEventListener('playing', function(){ setState('playing'); track('bgm_play'); });
-  audio.addEventListener('pause', function(){ setState('idle'); });
-  audio.addEventListener('ended', function(){ setState('idle'); });
-  audio.addEventListener('error', function(){ setState('idle'); hint.textContent = '재생할 수 없어요'; });
+  audio.addEventListener('pause', function(){ if(!wantPlay) setState('idle'); });
+  /* 곡이 끝나면 다음 곡으로 (마지막 곡이 끝나면 다시 1번 곡) */
+  audio.addEventListener('ended', function(){
+    if(!wantPlay){ setState('idle'); return; }
+    index = (index + 1) % TRACKS.length;
+    track('bgm_next');
+    playCurrent();
+  });
+  audio.addEventListener('error', function(){
+    wantPlay = false;
+    setState('idle');
+    hintMain.textContent = '재생할 수 없어요';
+  });
 
   setState('idle');
 })();
