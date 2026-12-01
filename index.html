@@ -233,11 +233,20 @@
   .btn-call b{font-size:17px;letter-spacing:.01em}
   .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
   .btn-ghost:hover{background:rgba(255,255,255,.18)}
-  .hero-sns{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:13.5px;color:#a9c3d8}
-  .hero-sns a{display:inline-flex;align-items:center;gap:7px;color:#dbe9f5;font-weight:600}
-  .hero-sns a:hover{color:#fff}
-  .hero-sns svg{width:17px;height:17px}
-  .hero-sns .dot{width:3px;height:3px;border-radius:50%;background:#54708a}
+  /* 히어로 채널 바로가기 — 네이버 블로그 · 유튜브 · 인스타그램 */
+  .hero-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;max-width:520px}
+  .hero-channels a{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-width:0;padding:12px 6px;border-radius:12px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);
+    color:#eaf4ff;font-weight:700;font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .hero-channels a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42);transform:translateY(-2px)}
+  .hero-channels svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .hero-channels .ch-blog svg{color:#5ce49a}
+  .hero-channels .ch-yt svg{color:#ff7b7b}
+  .hero-channels .ch-ig svg{color:#ff9ec2}
 
   .hero-figure{position:relative}
   .hero-figure .shot{width:100%;height:452px;object-fit:cover;border-radius:24px;box-shadow:0 34px 60px -34px rgba(0,0,0,.85)}
@@ -691,8 +700,9 @@
     .btn-call b{font-size:15.5px}
     .hero-actions{flex-direction:column;align-items:stretch}
     .hero-actions .btn{width:100%}
-    .hero-sns{flex-wrap:wrap;gap:10px 14px}
-    .hero-sns .dot{display:none}
+    .hero-channels{gap:8px;margin-top:10px}
+    .hero-channels a{gap:5px;padding:11px 4px;font-size:13px;border-radius:11px}
+    .hero-channels svg{width:14px;height:14px}
     .trust{margin-top:-34px}
     .trust-card{grid-template-columns:1fr}
     .trust-item{border-left:0;border-top:1px solid var(--line);padding:16px 18px}
@@ -739,6 +749,10 @@
     body{padding-bottom:74px}
     .totop{bottom:86px;right:14px}
     .toast{bottom:88px}
+  }
+  @media (max-width:360px){
+    .hero-channels a{gap:4px;padding:10px 3px;font-size:12px}
+    .hero-channels svg{width:13px;height:13px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -827,17 +841,15 @@
             네이버 지도에서 보기
           </a>
         </div>
-        <div class="hero-sns">
-          <a href="https://www.youtube.com/@yune68q" target="_blank" rel="noopener noreferrer">
-            <svg style="fill:none;stroke:currentColor;stroke-width:1.6"><use href="#i-play"/></svg> 유튜브 시공 영상
+        <div class="hero-channels">
+          <a class="ch-blog" href="https://blog.naver.com/yune68q" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그 바로가기 (새 창)">
+            <svg aria-hidden="true"><use href="#i-blog"/></svg><span>블로그</span>
           </a>
-          <span class="dot" aria-hidden="true"></span>
-          <a href="https://www.instagram.com/hangang.pipe" target="_blank" rel="noopener noreferrer">
-            <svg style="stroke:currentColor"><use href="#i-insta"/></svg> 인스타그램
+          <a class="ch-yt" href="https://www.youtube.com/@yune68q" target="_blank" rel="noopener noreferrer" aria-label="유튜브 채널 바로가기 (새 창)">
+            <svg aria-hidden="true"><use href="#i-play"/></svg><span>유튜브</span>
           </a>
-          <span class="dot" aria-hidden="true"></span>
-          <a href="https://blog.naver.com/yune68q" target="_blank" rel="noopener noreferrer">
-            <svg style="fill:none;stroke:currentColor;stroke-width:1.7"><use href="#i-blog"/></svg> 네이버 블로그
+          <a class="ch-ig" href="https://www.instagram.com/hangang.pipe/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 바로가기 (새 창)">
+            <svg aria-hidden="true"><use href="#i-insta"/></svg><span>인스타그램</span>
           </a>
         </div>
       </div>
