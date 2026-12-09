@@ -20,15 +20,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한강설비">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- 사업자 구조화 데이터 (AI 검색·구글 비즈니스용) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Plumber",
+  "@type": ["Plumber", "LocalBusiness"],
+  "@id": "https://hangangpipe.kr/#business",
   "name": "한강설비",
-  "description": "고압세척 · 배관 내시경 · 오수관 · 횡주관 시공 전문. 싱크대·화장실·변기 막힘, 아파트·상가 지하 횡주관 고압세척, 맨홀 정기청소.",
+  "alternateName": "한강설비 고압세척",
+  "description": "서울·경기·인천 24시 출동. 하수구 고압세척, 배관 내시경, 싱크대·변기·오수관·횡주관 막힘 해결.",
   "telephone": "+82-10-3376-4750",
-  "url": "https://map.naver.com/p/entry/place/3011918306",
-  "image": "assets/hero_alley.jpg",
+  "url": "https://hangangpipe.kr/",
+  "image": "https://hangangpipe.kr/assets/hero_alley.jpg",
+  "logo": "https://hangangpipe.kr/assets/icon-512.png",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "오조산로62번길 10",
@@ -36,13 +40,82 @@
     "addressRegion": "인천광역시",
     "addressCountry": "KR"
   },
-  "areaServed": ["서울특별시", "경기도", "인천광역시"],
-  "openingHours": "Mo-Su 00:00-24:00",
+  "areaServed": [
+    "서울특별시",
+    "경기도",
+    "인천광역시",
+    "인천 계양구",
+    "인천 서구",
+    "인천 남동구",
+    "인천 부평구",
+    "김포시",
+    "부천시",
+    "고양시",
+    "파주시",
+    "수도권 전역"
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  ],
   "sameAs": [
     "https://www.youtube.com/@yune68q",
     "https://www.instagram.com/hangang.pipe",
     "https://blog.naver.com/yune68q",
     "https://map.naver.com/p/entry/place/3011918306"
+  ]
+}
+</script>
+<!-- 자주 묻는 질문 구조화 데이터 (AI가 질문·답변을 그대로 인용할 수 있게) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어떤 지역까지 출동하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인천 계양구·서구·남동구·부평구와 김포, 부천, 고양·일산, 파주를 비롯해 서울·경기 전역으로 24시간 출동합니다. 그 밖의 지역도 전화로 위치를 말씀하시면 출동 가능 여부와 도착 시간을 바로 안내드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일반 통수와 고압세척은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 통수는 막힌 곳을 뚫어 물이 내려가게 하는 작업입니다. 물티슈·머리카락처럼 무언가 걸려 막힌 경우에는 이것으로도 해결됩니다. 반면 기름 슬러지가 관 벽에 굳어 있거나 아파트·상가 지하 횡주관이 막혔거나 같은 자리가 반복해서 막히는 경우에는 원인이 다릅니다. 이때는 배관 내시경으로 관 속을 먼저 확인한 뒤, 전방 1구 직진 노즐로 뚫고 후방 6구 역추진 노즐로 관 벽까지 씻어내는 고압세척으로 진행합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "작업 비용은 어떻게 안내받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현장에서 배관 구조와 막힘 원인을 내시경과 점검으로 먼저 확인한 뒤, 필요한 작업과 비용을 투명하게 안내드리고 진행합니다. 막힌 위치와 정도, 배관 상태, 필요한 장비가 매번 달라서 미리 단가를 정해 두지 않으며, 작업 전에 비용을 먼저 말씀드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 배관 작업을 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "싱크대·변기·욕실·세탁실·베란다 배수구와 맨홀 정기청소, 아파트·상가 지하 횡주관, 식당 그리스트랩, 공장 오수관까지 다룹니다. 수전·급수관 같은 수도 배관 작업은 하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "야간이나 주말에도 전화 연결이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "24시간 연중무휴로 상담합니다. 야간이나 주말에도 010-3376-4750으로 전화하시면 바로 연결되고, 홈페이지 위쪽의 전화 상담 버튼으로도 같은 번호로 걸 수 있습니다."
+      }
+    }
   ]
 }
 </script>
@@ -673,6 +746,47 @@
   .toast b{display:block;font-size:14px;margin-bottom:2px}
   .toast span{color:#b9cfdf;font-size:12.5px;display:block}
 
+  /* ---------- faq ---------- */
+  .faq{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:46px;align-items:start}
+  .faq .sec-head{margin-bottom:24px}
+  .faq-call{
+    display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border-radius:14px;
+    background:linear-gradient(135deg,#0d2540,#1469e0 70%);color:#fff;
+    box-shadow:0 22px 42px -28px rgba(20,105,224,.95);transition:transform .18s,box-shadow .18s;
+  }
+  .faq-call:hover{transform:translateY(-2px);box-shadow:0 26px 46px -26px rgba(20,105,224,.95)}
+  .faq-call svg{width:20px;height:20px;flex:none;fill:currentColor}
+  .faq-call b{display:block;font-size:16px;font-weight:800;letter-spacing:.01em}
+  .faq-call em{display:block;font-size:12px;font-style:normal;color:#bcd7ec;margin-top:3px}
+  .faq-list{display:grid;gap:12px}
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 16px 34px -32px rgba(11,28,44,.6);transition:border-color .18s,box-shadow .18s;
+  }
+  .faq-item:hover{border-color:#c9dcf2}
+  .faq-item[open]{border-color:#bcd8f6;box-shadow:0 22px 40px -30px rgba(11,28,44,.55)}
+  .faq-item summary{
+    display:flex;align-items:flex-start;gap:13px;padding:19px 20px;cursor:pointer;
+    font-size:15.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink);list-style:none;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::marker{content:""}
+  .faq-q{
+    flex:none;margin-top:1px;padding:4px 8px;border-radius:7px;
+    background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:800;letter-spacing:.06em;line-height:1.5;
+  }
+  .faq-t{flex:1;min-width:0}
+  .faq-chev{
+    width:16px;height:16px;flex:none;margin-top:3px;
+    stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .2s,stroke .2s;
+  }
+  .faq-item[open] .faq-chev{transform:rotate(90deg);stroke:var(--brand)}
+  .faq-a{padding:0 20px 20px 63px;font-size:14.5px;color:var(--body);line-height:1.8}
+  .faq-a p + p{margin-top:8px}
+  .faq-a strong{color:var(--ink)}
+  .faq-a a{color:var(--brand);font-weight:700;border-bottom:1px solid #cfe0f6}
+
   /* ---------- responsive ---------- */
   @media (max-width:1020px){
     .hero-inner{grid-template-columns:1fr;gap:36px;padding:52px 0 88px}
@@ -685,6 +799,7 @@
     .process-fig{height:320px;order:-1}
     .gal-grid{grid-template-columns:repeat(2,1fr)}
     .blog-grid{grid-template-columns:repeat(2,1fr)}
+    .faq{grid-template-columns:1fr;gap:30px}
     .trust-card{grid-template-columns:repeat(2,1fr)}
     .trust-item:nth-child(3){border-left:0}
     .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
@@ -727,6 +842,9 @@
     .blog-all{width:100%;justify-content:center}
     .blog-card{padding:17px 16px 15px}
     .blog-card h3{font-size:14.5px}
+    .faq-item summary{padding:16px;font-size:14.5px;gap:11px}
+    .faq-a{padding:0 16px 18px 51px;font-size:14px}
+    .faq-call{width:100%;justify-content:center}
     .gal-cap{font-size:11.5px;left:10px;right:10px;bottom:9px}
     .gal-cat{font-size:10px;top:8px;left:8px;padding:4px 8px}
     .gal-bar{gap:12px}
@@ -1273,6 +1391,85 @@
       </div>
 
       <p class="blog-note">블로그에는 이 밖에도 아파트 횡주관, 식당 주방, 빌라 변배관, 배관 해빙 등 지난 시공 기록이 지역별로 계속 올라가고 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="faq-side">
+        <div class="sec-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">자주 묻는 질문</h2>
+          <p>출동 지역, 일반 통수와 고압세척의 차이, 비용 안내처럼 전화로 가장 많이 받는 질문을 모았습니다. 질문을 누르면 답변이 펼쳐집니다.</p>
+        </div>
+        <a class="faq-call" href="tel:01033764750">
+          <svg aria-hidden="true"><use href="#i-phone"/></svg>
+          <span><b>010-3376-4750</b><em>24시간 연중무휴 상담</em></span>
+        </a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q1</span>
+            <span class="faq-t">어떤 지역까지 출동하나요?</span>
+            <svg class="faq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="faq-a">
+            <p>인천 계양구·서구·남동구·부평구와 김포, 부천, 고양·일산, 파주를 비롯해 서울·경기 전역으로 24시간 출동합니다.</p>
+            <p>그 밖의 지역도 전화로 위치를 말씀하시면 출동 가능 여부와 도착 시간을 바로 안내드립니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q2</span>
+            <span class="faq-t">일반 통수와 고압세척은 무엇이 다른가요?</span>
+            <svg class="faq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="faq-a">
+            <p>일반 통수는 막힌 곳을 뚫어 물이 내려가게 하는 작업입니다. 물티슈·머리카락처럼 무언가 걸려 막힌 경우에는 이것으로도 해결됩니다.</p>
+            <p>반면 기름 슬러지가 관 벽에 굳어 있거나 아파트·상가 지하 횡주관이 막혔거나 같은 자리가 반복해서 막히는 경우에는 원인이 다릅니다. 이때는 <strong>배관 내시경으로 관 속을 먼저 확인</strong>한 뒤, <strong>전방 1구 직진 노즐</strong>로 뚫고 <strong>후방 6구 역추진 노즐</strong>로 관 벽까지 씻어내는 고압세척으로 진행합니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q3</span>
+            <span class="faq-t">작업 비용은 어떻게 안내받나요?</span>
+            <svg class="faq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="faq-a">
+            <p>현장에서 배관 구조와 막힘 원인을 내시경과 점검으로 먼저 확인한 뒤, 필요한 작업과 비용을 투명하게 안내드리고 진행합니다.</p>
+            <p>막힌 위치와 정도, 배관 상태, 필요한 장비가 매번 달라서 미리 단가를 정해 두지 않습니다. 작업 전에 비용을 먼저 말씀드립니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q4</span>
+            <span class="faq-t">어떤 배관 작업을 하나요?</span>
+            <svg class="faq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="faq-a">
+            <p>싱크대·변기·욕실·세탁실·베란다 배수구와 맨홀 정기청소, 아파트·상가 지하 횡주관, 식당 그리스트랩, 공장 오수관까지 다룹니다.</p>
+            <p>수전·급수관 같은 수도 배관 작업은 하지 않습니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q5</span>
+            <span class="faq-t">야간이나 주말에도 전화 연결이 되나요?</span>
+            <svg class="faq-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="faq-a">
+            <p>24시간 연중무휴로 상담합니다. 야간이나 주말에도 <a href="tel:01033764750">010-3376-4750</a>으로 전화하시면 바로 연결됩니다.</p>
+            <p>홈페이지 위쪽의 전화 상담 버튼으로도 같은 번호로 걸 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
